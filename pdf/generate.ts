@@ -1,19 +1,53 @@
-import puppeteer from "@/lib/puppeteer";
-import { env } from "@/lib/env";
+import puppeteer from '@/lib/puppeteer';
+import { env } from '@/lib/env';
 
 export async function generatePDF(html: string): Promise<Buffer> {
   const browser = await puppeteer.launch({
     headless: true,
     executablePath: env.executablePath,
-    args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    args: [
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      '--disable-dev-shm-usage',
+      '--disable-background-networking',
+      '--disable-background-timer-throttling',
+      '--disable-backgrounding-occluded-windows',
+      '--disable-renderer-backgrounding',
+    ],
   });
 
   const page = await browser.newPage();
-  await page.setContent(html, { waitUntil: "networkidle0" });
+
+  await page.setContent(html, {
+    waitUntil: 'domcontentloaded',
+  });
+
+  await page.emulateMediaType('print');
+
+  await page.evaluate(() => {
+    const style = document.createElement('style');
+    style.textContent = document.documentElement.innerHTML;
+    document.head.appendChild(style);
+    document.fonts.ready;
+  });
 
   const pdf = await page.pdf({
-    format: "A4",
+    format: 'A4',
+
     printBackground: true,
+
+    scale: 0.92,
+
+    margin: {
+      top: '0mm',
+      right: '0mm',
+      bottom: '0mm',
+      left: '0mm',
+    },
+
+    preferCSSPageSize: true,
+
+    timeout: 60_000,
   });
 
   await browser.close();
