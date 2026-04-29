@@ -1,11 +1,12 @@
 import { Info } from '@/pdf/components/icons';
-import type { CollectionItem, Issuer, Note } from '@/pdf/schemas/collection';
+import type { CollectionItem, Note } from '@/pdf/schemas/collection';
+import type { Issuer } from '@/pdf/schemas/shared';
 import { getAssetDataUrl } from '@/pdf/assets';
 import { FinancialSummary } from '@/pdf/components/FinancialSummary';
 import { PaymentMethods } from '@/pdf/components/shared/PaymentMethods';
 import { SignatureBlock } from '@/pdf/components/shared/SignatureBlock';
 import { BulletItem } from '@/pdf/components/shared/BulletItem';
-import { Section } from '@/pdf/ui/Section';
+import { Block } from '@/pdf/ui/Block';
 
 type Props = { items: CollectionItem[]; issuer: Issuer; notes?: Note[] };
 
@@ -16,18 +17,18 @@ export function PaymentFooter({ items, issuer, notes }: Props) {
     <div className="grid grid-cols-2 gap-10">
       <div className="flex flex-col gap-4">
         {notes && (
-          <Section>
-            <Section.Title
+          <Block>
+            <Block.Title
               title="Notas"
               icon={Info}
               className="mb-2 flex items-center gap-2 text-sm font-bold text-slate-800"
             />
-            <Section.Content className="space-y-1 text-[11px] text-slate-500">
+            <Block.Content className="space-y-1 text-[11px] text-slate-500">
               {notes.map((note, index) => (
                 <BulletItem key={index}>{note.text}</BulletItem>
               ))}
-            </Section.Content>
-          </Section>
+            </Block.Content>
+          </Block>
         )}
 
         <SignatureBlock

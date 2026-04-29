@@ -1,6 +1,6 @@
 import { Wallet } from '@/pdf/components/icons';
 import { getAssetDataUrl } from '@/pdf/assets';
-import { Section } from '@/pdf/ui/Section';
+import { Block } from '@/pdf/ui/Block';
 
 export const PAYMENT_LOGOS = [
   {
@@ -22,9 +22,9 @@ export const PAYMENT_LOGOS = [
 
 export function PaymentMethods() {
   return (
-    <Section>
-      <Section.Title title="Medios de pago" icon={Wallet} />
-      <Section.Content className="flex w-full items-center justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
+    <Block>
+      <Block.Title title="Medios de pago" icon={Wallet} />
+      <Block.Content className="flex w-full items-center justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
         {PAYMENT_LOGOS.map(({ file, alt, text }) => {
           const src = getAssetDataUrl(file);
 
@@ -49,7 +49,7 @@ export function PaymentMethods() {
             </div>
           );
         })}
-      </Section.Content>
-    </Section>
+      </Block.Content>
+    </Block>
   );
 }
