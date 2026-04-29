@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
-import type { CollectionData } from './schemas/collection';
-import { type QuoteData } from './schemas/quote';
+import { CollectionSchema, type CollectionData } from './schemas/collection';
+import { QuoteSchema, type QuoteData } from './schemas/quote';
 import { CollectionTemplate } from './templates/CollectionTemplate';
 import { QuoteTemplate } from './templates/QuoteTemplate';
 import { getTailwindCSS } from './tailwind';
@@ -26,9 +26,11 @@ async function renderHTML(element: ReactElement): Promise<string> {
 }
 
 export function renderCollectionHTML(data: CollectionData): Promise<string> {
-  return renderHTML(<CollectionTemplate {...data} />);
+  const validated = CollectionSchema.parse(data);
+  return renderHTML(<CollectionTemplate {...validated} />);
 }
 
 export function renderQuoteHTML(data: QuoteData): Promise<string> {
-  return renderHTML(<QuoteTemplate {...data} />);
+  const validated = QuoteSchema.parse(data);
+  return renderHTML(<QuoteTemplate {...validated} />);
 }
