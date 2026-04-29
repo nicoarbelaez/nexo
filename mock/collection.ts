@@ -1,23 +1,15 @@
 import type { CollectionData } from '@/pdf/schemas/collection';
 
 export const mockCollection: CollectionData = {
-  issuer: {
-    name: 'Nicolas Arbelaez Tapias',
-    document: 'C.C. 1107840352',
-    address: 'Carrera 6A #71D-25, Cali',
-    phone: '+57 322 6784229',
-    email: 'arbelaeznicolas636@gmail.com',
-    position: 'Full Stack Developer & Integraciones',
-    website: 'https://arbelaeznicolas.dev',
-    signature: {
-      imageUrl: '/pdf/firma.png',
-      note: 'No obligado a facturar electrónicamente (Art. 616-1 ET).',
-    },
-  },
+  // `issuer` es opcional: si no se incluye, DocumentLayout usa los datos
+  // del emisor definidos en `pdf/config/issuer.ts` (Nicolas Arbelaez).
+  //
+  // Para sobreescribir algún campo puntualmente:
+  // issuer: { phone: '+57 300 0000000' },
 
   invoice: {
-    number: 'CC-001',
-    date: '27 de Abril, 2026',
+    number: 1,
+    date: '28-04-2026',
     city: 'Cali, Colombia',
     concept:
       'Desarrollo e implementación de sistema de inventarios y flujos de chatbot, incluyendo integración de APIs, configuración de servicios cloud y despliegue del entorno.',
