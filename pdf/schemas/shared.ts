@@ -23,3 +23,29 @@ export const DocumentMetaSchema = z.object({
   city: z.string().min(1),
   concept: z.string().min(1),
 });
+
+export const IssuerSchema = z.object({
+  name: z.string().min(1),
+  document: z.string().min(1),
+  address: z.string().min(1),
+  phone: z.string().min(1),
+  email: z.email(),
+  website: z.url(),
+  position: z.string().min(1),
+  signature: SignatureSchema,
+});
+
+export const ClientSchema = z.object({
+  company: z.string().min(1),
+  name: z.string().min(1),
+  taxId: z.string().min(1),
+  address: z.string().min(1).optional(),
+  email: z.email().optional(),
+  contact: z.string().min(1),
+  signature: SignatureSchema.optional(),
+});
+
+export type Client = z.infer<typeof ClientSchema>;
+export type Issuer = z.infer<typeof IssuerSchema>;
+export type Signature = z.infer<typeof SignatureSchema>;
+export type DocumentMeta = z.infer<typeof DocumentMetaSchema>;

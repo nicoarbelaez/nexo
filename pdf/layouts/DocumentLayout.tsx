@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import type { Issuer } from '@/pdf/schemas/collection';
+import type { Issuer } from '@/pdf/schemas/shared';
 import { Phone, Mail, Globe } from '@/pdf/components/icons';
 import { defaultIssuer, getIssuerLogoUrl } from '@/pdf/config/issuer';
 import { formatLongDate } from '@/pdf/utils/date';
@@ -144,7 +144,9 @@ export function DocumentLayout({
           <span className="rounded bg-white/10 px-2 py-1 text-[9px] font-bold tracking-widest text-blue-400 uppercase">
             {title}
           </span>
-          <h2 className="mt-2 text-3xl leading-none font-light">{formattedNumber}</h2>
+          <h2 className="mt-2 text-3xl leading-none font-light">
+            {formattedNumber}
+          </h2>
           {date && (
             <p className="mt-1 text-xs leading-none text-slate-400">
               {formatLongDate(date)}
@@ -152,8 +154,7 @@ export function DocumentLayout({
           )}
           {validUntilDate && (
             <p className="text-brand-400 mt-1 text-[10px] leading-none">
-              Valido hasta:{' '}
-              {formatLongDate(validUntilDate)}
+              Valido hasta: {formatLongDate(validUntilDate)}
             </p>
           )}
         </div>

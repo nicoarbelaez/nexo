@@ -1,9 +1,10 @@
 import type { CollectionData } from '@/pdf/schemas/collection';
 import { DocumentLayout } from '@/pdf/layouts/DocumentLayout';
-import { PartyInfo } from '@/pdf/components/PartyInfo';
+import { ClientInfo } from '@/pdf/components/ClientInfo';
 import { CollectionTable } from '@/pdf/components/CollectionTable';
 import { PaymentFooter } from '@/pdf/components/PaymentFooter';
 import { resolveIssuer } from '@/pdf/config/issuer';
+import { InfoCard } from '@/pdf/ui/InfoCard';
 
 export function CollectionTemplate({
   issuer: issuerOverride,
@@ -24,16 +25,13 @@ export function CollectionTemplate({
       issuer={issuerOverride}
     >
       <div className="grid grid-cols-12 gap-6">
-        <PartyInfo issuer={issuer} client={client} />
+        <ClientInfo client={client} className="col-span-7" />
 
-        <div className="col-span-5 rounded-xl border border-slate-100 bg-slate-50 p-5">
-          <h3 className="mb-3 text-[10px] font-bold tracking-widest text-slate-400 uppercase">
-            Concepto:
-          </h3>
+        <InfoCard title="Concepto:" className="col-span-5">
           <p className="text-xs leading-relaxed text-slate-600 italic">
             {invoice.concept}
           </p>
-        </div>
+        </InfoCard>
       </div>
 
       <CollectionTable items={items} />

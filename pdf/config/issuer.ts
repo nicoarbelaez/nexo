@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { IssuerSchema } from '@/pdf/schemas/collection';
+import { IssuerSchema } from '@/pdf/schemas/shared';
 import { getAssetDataUrl } from '@/pdf/assets';
 
 /**
