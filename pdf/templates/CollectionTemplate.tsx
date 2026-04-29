@@ -3,39 +3,25 @@ import { DocumentLayout } from '@/pdf/layouts/DocumentLayout';
 import { PartyInfo } from '@/pdf/components/PartyInfo';
 import { CollectionTable } from '@/pdf/components/CollectionTable';
 import { PaymentFooter } from '@/pdf/components/PaymentFooter';
-import { Phone, Mail, Globe } from '@/pdf/components/icons';
-import { getAssetDataUrl } from '@/pdf/assets';
+import { resolveIssuer } from '@/pdf/config/issuer';
 
 export function CollectionTemplate({
-  issuer,
+  issuer: issuerOverride,
   invoice,
   client,
   items,
   notes,
 }: CollectionData) {
-  const logoUrl = getAssetDataUrl('public/pdf/logo.svg');
+  const issuer = resolveIssuer(issuerOverride);
 
   return (
     <DocumentLayout
       title="Cuenta de Cobro"
-      number={`# ${invoice.number}`}
+      number={invoice.number}
+      numberPrefix="CC-"
+      numberPadding={3}
       date={invoice.date}
-      issuerName={issuer.name}
-      issuerPosition={issuer.position}
-      logoUrl={logoUrl}
-      contact={[
-        { icon: <Phone size={10} />, value: issuer.phone },
-        {
-          icon: <Mail size={10} />,
-          value: issuer.email,
-          href: `mailto:${issuer.email}`,
-        },
-        {
-          icon: <Globe size={10} />,
-          value: issuer.website,
-          href: issuer.website,
-        },
-      ]}
+      issuer={issuerOverride}
     >
       <div className="grid grid-cols-12 gap-6">
         <PartyInfo issuer={issuer} client={client} />
