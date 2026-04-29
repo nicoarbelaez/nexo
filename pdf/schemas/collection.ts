@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { DateSchema, SignatureSchema, DocumentMetaSchema } from '@/pdf/schemas/shared';
 
 const BaseItemSchema = z.object({
   desc: z.string().min(1),
@@ -23,11 +24,6 @@ export const TotalsSchema = z.object({
   outstandingBalance: z.number().min(0),
 });
 
-export const SignatureSchema = z.object({
-  imageUrl: z.string().min(1),
-  note: z.string().min(1),
-});
-
 export const IssuerSchema = z.object({
   name: z.string().min(1),
   document: z.string().min(1),
@@ -46,30 +42,24 @@ export const ClientSchema = z.object({
   address: z.string().min(1),
   email: z.email(),
   contact: z.string().min(1),
-});
-
-export const CollectionMetaSchema = z.object({
-  number: z.string().min(1),
-  date: z.string().min(1),
-  city: z.string().min(1),
-  concept: z.string().min(1),
   signature: SignatureSchema.optional(),
 });
 
-export const NoteSchema = z.object({
-  text: z.string().min(1),
-});
-
 export const CollectionSchema = z.object({
-  issuer: IssuerSchema,
-  invoice: CollectionMetaSchema,
+  /**
+   * Datos del emisor. Opcional: si no se provee, se usan los datos del
+   * emisor por defecto definidos en `pdf/config/issuer.ts`.
+   */
+  issuer: IssuerSchema.partial().optional(),
+  invoice: DocumentMetaSchema,
   client: ClientSchema,
   items: z.array(CollectionItemSchema).min(1),
-  notes: z.array(NoteSchema).optional(),
+  notes: z.array(z.object({ text: z.string().min(1) })).optional(),
 });
 
 export type CollectionData = z.infer<typeof CollectionSchema>;
 export type CollectionItem = z.infer<typeof CollectionItemSchema>;
+export type CollectionMeta = z.infer<typeof DocumentMetaSchema>;
 export type Issuer = z.infer<typeof IssuerSchema>;
 export type Client = z.infer<typeof ClientSchema>;
-export type Note = z.infer<typeof NoteSchema>;
+export type Note = { text: string };
