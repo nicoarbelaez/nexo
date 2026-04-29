@@ -1,25 +1,25 @@
-import type { QuoteItem } from "@/pdf/schemas/quote";
+import type { QuoteItem } from '@/pdf/schemas/quote';
 
 export function QuoteTable({ items }: { items: QuoteItem[] }) {
   return (
-    <table className="w-full mt-6 border-collapse text-sm">
+    <table className="mt-6 w-full border-collapse text-sm">
       <thead>
         <tr className="bg-gray-100">
           <th className="border border-gray-300 p-2 text-left">Descripción</th>
-          <th className="border border-gray-300 p-2 text-center w-16">Cant.</th>
-          <th className="border border-gray-300 p-2 text-right w-32">
+          <th className="w-16 border border-gray-300 p-2 text-center">Cant.</th>
+          <th className="w-32 border border-gray-300 p-2 text-right">
             Precio unit.
           </th>
-          <th className="border border-gray-300 p-2 text-right w-32">Total</th>
+          <th className="w-32 border border-gray-300 p-2 text-right">Total</th>
         </tr>
       </thead>
       <tbody>
         {items.map((item, i) => (
-          <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}>
+          <tr key={i} className={i % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
             <td className="border border-gray-300 p-2">
               <span className="font-medium">{item.name}</span>
               {item.description && (
-                <p className="text-gray-500 text-xs mt-0.5">
+                <p className="mt-0.5 text-xs text-gray-500">
                   {item.description}
                 </p>
               )}
