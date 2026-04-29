@@ -1,65 +1,57 @@
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import type { QuoteData } from '@/pdf/schemas/quote';
-import { DocHeader } from '@/pdf/components/DocHeader';
-import { QuoteTable } from '@/pdf/components/QuoteTable';
+import { DocumentLayout } from '@/pdf/layouts/DocumentLayout';
+// import { resolveIssuer } from '@/pdf/config/issuer';
+import { ClientInfo } from '@/pdf/components/ClientInfo';
+import { InfoCard } from '@/pdf/ui/InfoCard';
+import { Section } from '../ui/Section';
+import { FeatureCard } from '../components/shared/FeatureCard';
 
 export function QuoteTemplate({
-  reference,
+  // issuer: issuerOverride,
+  quote,
   client,
-  validUntil,
-  items,
-  subtotal,
-  taxRate,
-  tax,
-  total,
-  notes,
+  features,
 }: QuoteData) {
+  // const issuer = resolveIssuer(issuerOverride);
+
   return (
-    <div className="mx-auto max-w-3xl p-10 font-sans">
-      <DocHeader
-        title="Quote"
-        subtitle={reference ? `Ref: ${reference}` : undefined}
-      />
+    <DocumentLayout
+      title="Cotización"
+      number={quote.number}
+      numberPrefix="CT-"
+      numberPadding={3}
+      date={quote.date}
+      validUntilDate={quote.validUntil}
+    >
+      <div className="grid grid-cols-12 items-start gap-6">
+        <ClientInfo client={client} className="col-span-5" />
 
-      <div className="mb-2 flex justify-between text-sm text-gray-600">
-        <p className="text-base font-semibold text-gray-900">{client}</p>
-        {validUntil && (
-          <p>
-            Válido hasta: <span className="font-medium">{validUntil}</span>
+        <InfoCard className="col-span-7">
+          <p className="text-xs leading-relaxed text-slate-700">
+            Hola, <strong className="text-brand-600">{client.name}</strong>
           </p>
-        )}
+
+          <br />
+
+          <div className="text-xs leading-relaxed text-slate-700">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {quote.concept}
+            </ReactMarkdown>
+          </div>
+        </InfoCard>
       </div>
 
-      <QuoteTable items={items} />
-
-      <div className="mt-6 flex justify-end">
-        <div className="min-w-48 space-y-1 text-sm">
-          <div className="flex justify-between gap-8">
-            <span className="text-gray-600">Subtotal</span>
-            <span>${subtotal.toLocaleString()}</span>
+      {features && (
+        <Section title="Principales funcionalidades">
+          <div className="grid grid-cols-3 gap-5">
+            {features.map((feature, index) => (
+              <FeatureCard key={index} {...feature} />
+            ))}
           </div>
-          {tax !== undefined && (
-            <div className="flex justify-between gap-8">
-              <span className="text-gray-600">
-                IVA{taxRate ? ` (${taxRate}%)` : ''}
-              </span>
-              <span>${tax.toLocaleString()}</span>
-            </div>
-          )}
-          <div className="flex justify-between gap-8 border-t border-gray-300 pt-1 text-base font-bold">
-            <span>Total</span>
-            <span>${total.toLocaleString()}</span>
-          </div>
-        </div>
-      </div>
-
-      {notes && (
-        <div className="mt-8 rounded border border-gray-200 bg-gray-50 p-4">
-          <p className="mb-1 text-xs font-medium tracking-wide text-gray-500 uppercase">
-            Notas
-          </p>
-          <p className="text-sm text-gray-700">{notes}</p>
-        </div>
+        </Section>
       )}
-    </div>
+    </DocumentLayout>
   );
 }

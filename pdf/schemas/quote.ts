@@ -1,4 +1,10 @@
 import { z } from 'zod';
+import {
+  ClientSchema,
+  DateSchema,
+  DocumentMetaSchema,
+  IssuerSchema,
+} from '@/pdf/schemas/shared';
 
 export const QuoteItemSchema = z.object({
   name: z.string().min(1),
@@ -8,16 +14,22 @@ export const QuoteItemSchema = z.object({
   total: z.number().positive(),
 });
 
+export const FeatureIconSchema = z.enum(['bot', 'package', 'store']);
+export type FeatureIcon = z.infer<typeof FeatureIconSchema>;
+
+export const FeatureSchema = z.object({
+  title: z.string(),
+  icon: FeatureIconSchema,
+  items: z.array(z.string()),
+});
+
 export const QuoteSchema = z.object({
-  reference: z.string().optional(),
-  client: z.string().min(1),
-  validUntil: z.string().optional(),
-  items: z.array(QuoteItemSchema).min(1),
-  subtotal: z.number().positive(),
-  taxRate: z.number().min(0).max(100).optional(),
-  tax: z.number().min(0).optional(),
-  total: z.number().positive(),
-  notes: z.string().optional(),
+  issuer: IssuerSchema.partial().optional(),
+  quote: DocumentMetaSchema.extend({
+    validUntil: DateSchema,
+  }),
+  client: ClientSchema,
+  features: z.array(FeatureSchema).optional(),
 });
 
 export type QuoteData = z.infer<typeof QuoteSchema>;
