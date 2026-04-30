@@ -39,6 +39,7 @@ export const BillingItemSchema = z.object({
 
 export const BillingInfoSchema = z.object({
   title: z.string().min(1),
+  note: z.string().optional(),
   items: z.array(BillingItemSchema),
 });
 
@@ -61,6 +62,7 @@ export const PaymentRowSchema: z.ZodType<PaymentRowInput> = z.object({
 
 export const PaymentProjectionSchema = z.object({
   title: z.string().min(1),
+  note: z.string().optional(),
   columns: z.array(PaymentColumnSchema),
   rows: z.array(PaymentRowSchema),
 });

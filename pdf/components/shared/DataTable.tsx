@@ -1,4 +1,6 @@
 import React from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import {
   Table,
   TableHeader,
@@ -57,6 +59,7 @@ type DataTableProps<T extends DataTableRow> = {
   showFooter?: boolean;
   subRowsKey?: keyof T & string;
   className?: string;
+  footerNote?: string;
 };
 
 function toNumber(value: unknown): number {
@@ -145,88 +148,49 @@ export function DataTable<T extends DataTableRow>({
   showFooter = true,
   subRowsKey = 'subRows' as keyof T & string,
   className = '',
+  footerNote,
 }: DataTableProps<T>) {
   const normalizedRows = aggregateRows(rows, columns, subRowsKey);
   const footerTotals = calculateFooterTotals(normalizedRows, columns);
   console.log(size);
 
   return (
-    <Table size={size} className={className}>
-      <TableHeader>
-        <TableRow>
-          {columns.map((column) => (
-            <TableHead
-              key={column.key}
-              className={[
-                column.widthClassName ?? '',
-                getAlignClass(column.align),
-                column.headerClassName ?? '',
-              ].join(' ')}
-            >
-              {column.header}
-            </TableHead>
-          ))}
-        </TableRow>
-      </TableHeader>
+    <>
+      <Table size={size} className={className}>
+        <TableHeader>
+          <TableRow>
+            {columns.map((column) => (
+              <TableHead
+                key={column.key}
+                className={[
+                  column.widthClassName ?? '',
+                  getAlignClass(column.align),
+                  column.headerClassName ?? '',
+                ].join(' ')}
+              >
+                {column.header}
+              </TableHead>
+            ))}
+          </TableRow>
+        </TableHeader>
 
-      <TableBody>
-        {normalizedRows.map((row, rowIndex) => {
-          const children = (row[subRowsKey] as T[] | undefined) ?? [];
+        <TableBody>
+          {normalizedRows.map((row, rowIndex) => {
+            const children = (row[subRowsKey] as T[] | undefined) ?? [];
 
-          return (
-            <React.Fragment key={rowIndex}>
-              <TableRow>
-                {columns.map((column, columnIndex) => {
-                  const value = row[column.key];
-                  const content = column.render
-                    ? column.render(value, row)
-                    : ((value as React.ReactNode) ?? '-');
-
-                  const isFirst = columnIndex === 0;
-
-                  return (
-                    <TableCell
-                      key={column.key}
-                      className={[
-                        column.widthClassName ?? '',
-                        getAlignClass(column.align),
-                        column.className ?? '',
-                        column.numeric ? 'whitespace-nowrap tabular-nums' : '',
-                        isFirst ? 'text-left' : '',
-                      ].join(' ')}
-                    >
-                      {content}
-                    </TableCell>
-                  );
-                })}
-              </TableRow>
-
-              {children.map((subRow, subIndex) => (
-                <TableSubRow key={`${rowIndex}-sub-${subIndex}`}>
+            return (
+              <React.Fragment key={rowIndex}>
+                <TableRow>
                   {columns.map((column, columnIndex) => {
-                    const value = subRow[column.key];
+                    const value = row[column.key];
                     const content = column.render
-                      ? column.render(value, subRow)
+                      ? column.render(value, row)
                       : ((value as React.ReactNode) ?? '-');
 
                     const isFirst = columnIndex === 0;
 
-                    if (isFirst) {
-                      return (
-                        <TableSubCellPrimary
-                          key={column.key}
-                          className={[
-                            column.widthClassName ?? '',
-                            column.className ?? '',
-                          ].join(' ')}
-                        >
-                          {content}
-                        </TableSubCellPrimary>
-                      );
-                    }
-
                     return (
-                      <TableSubCell
+                      <TableCell
                         key={column.key}
                         className={[
                           column.widthClassName ?? '',
@@ -235,61 +199,115 @@ export function DataTable<T extends DataTableRow>({
                           column.numeric
                             ? 'whitespace-nowrap tabular-nums'
                             : '',
+                          isFirst ? 'text-left' : '',
                         ].join(' ')}
                       >
                         {content}
-                      </TableSubCell>
+                      </TableCell>
                     );
                   })}
-                </TableSubRow>
-              ))}
-            </React.Fragment>
-          );
-        })}
-      </TableBody>
+                </TableRow>
 
-      {showFooter && (
-        <TableFooter>
-          <TableRow>
-            {columns.map((column, index) => {
-              const role = getFooterRole(column, index);
+                {children.map((subRow, subIndex) => (
+                  <TableSubRow key={`${rowIndex}-sub-${subIndex}`}>
+                    {columns.map((column, columnIndex) => {
+                      const value = subRow[column.key];
+                      const content = column.render
+                        ? column.render(value, subRow)
+                        : ((value as React.ReactNode) ?? '-');
 
-              if (role === 'label') {
+                      const isFirst = columnIndex === 0;
+
+                      if (isFirst) {
+                        return (
+                          <TableSubCellPrimary
+                            key={column.key}
+                            className={[
+                              column.widthClassName ?? '',
+                              column.className ?? '',
+                            ].join(' ')}
+                          >
+                            {content}
+                          </TableSubCellPrimary>
+                        );
+                      }
+
+                      return (
+                        <TableSubCell
+                          key={column.key}
+                          className={[
+                            column.widthClassName ?? '',
+                            getAlignClass(column.align),
+                            column.className ?? '',
+                            column.numeric
+                              ? 'whitespace-nowrap tabular-nums'
+                              : '',
+                          ].join(' ')}
+                        >
+                          {content}
+                        </TableSubCell>
+                      );
+                    })}
+                  </TableSubRow>
+                ))}
+              </React.Fragment>
+            );
+          })}
+        </TableBody>
+
+        {showFooter && (
+          <TableFooter>
+            <TableRow>
+              {columns.map((column, index) => {
+                const role = getFooterRole(column, index);
+
+                if (role === 'label') {
+                  return (
+                    <TableFooterLabel key={column.key}>
+                      {footerLabel}
+                    </TableFooterLabel>
+                  );
+                }
+
+                if (role === 'sum') {
+                  const total = footerTotals[column.key];
+
+                  return (
+                    <TableCell
+                      key={column.key}
+                      className={[
+                        'px-3 font-bold whitespace-nowrap text-blue-600 tabular-nums',
+                        getAlignClass(column.align ?? 'right'),
+                        column.className ?? '',
+                      ].join(' ')}
+                    >
+                      {column.footerRender
+                        ? column.footerRender(total)
+                        : total.toLocaleString('es-CO')}
+                    </TableCell>
+                  );
+                }
+
                 return (
-                  <TableFooterLabel key={column.key}>
-                    {footerLabel}
-                  </TableFooterLabel>
-                );
-              }
-
-              if (role === 'sum') {
-                const total = footerTotals[column.key];
-
-                return (
-                  <TableCell
-                    key={column.key}
-                    className={[
-                      'px-3 font-bold whitespace-nowrap text-blue-600 tabular-nums',
-                      getAlignClass(column.align ?? 'right'),
-                      column.className ?? '',
-                    ].join(' ')}
-                  >
-                    {column.footerRender
-                      ? column.footerRender(total)
-                      : total.toLocaleString('es-CO')}
+                  <TableCell key={column.key} className="px-3 text-slate-600">
+                    &nbsp;
                   </TableCell>
                 );
-              }
-
-              return (
-                <TableCell key={column.key} className="px-3 text-slate-600">
-                  &nbsp;
-                </TableCell>
-              );
-            })}
-          </TableRow>
-        </TableFooter>
+              })}
+            </TableRow>
+          </TableFooter>
+        )}
+      </Table>
+      {footerNote && (
+        <div className="mt-2 flex gap-1 text-[9px] text-slate-400 italic">
+          <span>*</span>
+          <div className="flex-1">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+              {footerNote}
+            </ReactMarkdown>
+          </div>
+        </div>
       )}
-    </Table>
+    </>
   );
 }
