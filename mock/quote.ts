@@ -17,6 +17,59 @@ export const mockQuote: QuoteData = {
     contact: 'Alexander Trujillo Candamil',
   },
 
+  billingInfo: {
+    title: 'Inversión inicial',
+    items: [
+      {
+        concept: 'Desarrollo del sistema y puesta en funcionamiento',
+        cant: 1,
+        unitPrice: 6_000_000,
+      },
+      {
+        concept: 'Costos iniciales de operación',
+        subItems: [
+          {
+            concept: 'Uso de inteligencia artificial (chatbot)',
+            cant: 1,
+            unitPrice: 815_000,
+            total: 815_000,
+          },
+          {
+            concept: 'Servidor y alojamiento del sistema',
+            cant: 1,
+            unitPrice: 1_470_000,
+            total: 1_470_000,
+          },
+          {
+            concept: 'Servicio de mapas (cálculo de domicilios)',
+            cant: 1,
+            unitPrice: 100_000,
+            total: 100_000,
+          },
+        ],
+      },
+    ],
+  },
+
+  paymentProjection: {
+    title: 'Plan de pagos',
+    columns: [
+      { key: 'mes1', header: 'Primer mes' },
+      { key: 'mes2', header: 'Segundo mes' },
+      { key: 'total', header: 'Total' },
+    ],
+    rows: [
+      {
+        concept: 'Pago por desarrollo del sistema',
+        values: { mes1: 3_000_000, mes2: 3_000_000, total: 6_000_000 },
+      },
+      {
+        concept: 'Costos de operación y servicios',
+        values: { mes1: 1_635_000, mes2: 750_000, total: 2_385_000 },
+      },
+    ],
+  },
+
   features: [
     {
       title: 'Chatbot IA',
