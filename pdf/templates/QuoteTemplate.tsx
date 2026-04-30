@@ -69,7 +69,11 @@ export function QuoteTemplate({
                   iconSize={14}
                 />
                 <Block.Content>
-                  <BillingTable items={billingInfo.items} size="md" />
+                  <BillingTable
+                    items={billingInfo.items}
+                    size="md"
+                    footerNote={billingInfo.note}
+                  />
                 </Block.Content>
               </Block>
             )}

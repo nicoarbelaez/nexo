@@ -19,6 +19,7 @@ export const mockQuote: QuoteData = {
 
   billingInfo: {
     title: 'Inversión inicial',
+    note: 'La IA y el servicio de mapas pueden variar según el uso real. Estas diferencias se evidenciarán una vez el chatbot esté en funcionamiento.',
     items: [
       {
         concept: 'Desarrollo del sistema y puesta en funcionamiento',
