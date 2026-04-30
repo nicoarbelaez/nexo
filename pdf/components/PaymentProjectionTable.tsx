@@ -22,7 +22,12 @@ function mapRow(row: PaymentRow): ProjectionRow {
   return mapped;
 }
 
-export function PaymentProjectionTable({ columns, rows, size = 'sm' }: Props) {
+export function PaymentProjectionTable({
+  columns,
+  rows,
+  size = 'sm',
+  note,
+}: Props) {
   const dtColumns: DataTableColumn<ProjectionRow>[] = [
     {
       key: 'concept',
@@ -52,6 +57,7 @@ export function PaymentProjectionTable({ columns, rows, size = 'sm' }: Props) {
       rows={dtRows}
       size={size}
       footerLabel="Total"
+      footerNote={note}
     />
   );
 }
