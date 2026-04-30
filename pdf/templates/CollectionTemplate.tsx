@@ -11,6 +11,7 @@ export function CollectionTemplate({
   invoice,
   client,
   items,
+  advances,
   notes,
 }: CollectionData) {
   const issuer = resolveIssuer(issuerOverride);
@@ -36,7 +37,12 @@ export function CollectionTemplate({
 
       <CollectionTable items={items} />
 
-      <PaymentFooter items={items} issuer={issuer} notes={notes} />
+      <PaymentFooter
+        items={items}
+        issuer={issuer}
+        advances={advances}
+        notes={notes}
+      />
     </DocumentLayout>
   );
 }

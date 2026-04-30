@@ -57,6 +57,8 @@ export const mockCollection: CollectionData = {
     },
   ],
 
+  advances: [{ label: 'Anticipo de inicio', value: 5_050_000 }],
+
   notes: [
     {
       text: 'La presente cuenta de cobro corresponde al inicio del proyecto de desarrollo de software, con un valor total de $8.385.000 COP y una duración estimada de seis (6) semanas.',

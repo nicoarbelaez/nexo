@@ -20,6 +20,11 @@ export const CollectionItemSchema = BaseItemSchema.extend({
 
 export type CollectionSubItem = z.infer<typeof CollectionSubItemSchema>;
 
+export const AdvanceSchema = z.object({
+  label: z.string().min(1),
+  value: z.number().min(0),
+});
+
 export const CollectionSchema = z.object({
   /**
    * Datos del emisor. Opcional: si no se provee, se usan los datos del
@@ -29,9 +34,11 @@ export const CollectionSchema = z.object({
   invoice: DocumentMetaSchema,
   client: ClientSchema,
   items: z.array(CollectionItemSchema).min(1),
+  advances: z.array(AdvanceSchema).optional(),
   notes: z.array(z.object({ text: z.string().min(1) })).optional(),
 });
 
 export type CollectionData = z.infer<typeof CollectionSchema>;
 export type CollectionItem = z.infer<typeof CollectionItemSchema>;
+export type Advance = z.infer<typeof AdvanceSchema>;
 export type Note = { text: string };

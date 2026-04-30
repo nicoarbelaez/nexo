@@ -1,5 +1,5 @@
 import { Info } from '@/pdf/components/icons';
-import type { CollectionItem, Note } from '@/pdf/schemas/collection';
+import type { Advance, CollectionItem, Note } from '@/pdf/schemas/collection';
 import type { Issuer } from '@/pdf/schemas/shared';
 import { getAssetDataUrl } from '@/pdf/assets';
 import { FinancialSummary } from '@/pdf/components/FinancialSummary';
@@ -8,9 +8,14 @@ import { SignatureBlock } from '@/pdf/components/shared/SignatureBlock';
 import { BulletItem } from '@/pdf/components/shared/BulletItem';
 import { Block } from '@/pdf/ui/Block';
 
-type Props = { items: CollectionItem[]; issuer: Issuer; notes?: Note[] };
+type Props = {
+  items: CollectionItem[];
+  issuer: Issuer;
+  advances?: Advance[];
+  notes?: Note[];
+};
 
-export function PaymentFooter({ items, issuer, notes }: Props) {
+export function PaymentFooter({ items, issuer, advances, notes }: Props) {
   const signatureUrl = getAssetDataUrl('public/pdf/firma.png');
 
   return (
@@ -39,7 +44,7 @@ export function PaymentFooter({ items, issuer, notes }: Props) {
         />
       </div>
       <div className="flex flex-col gap-4">
-        <FinancialSummary items={items} />
+        <FinancialSummary items={items} advances={advances} />
 
         <PaymentMethods />
       </div>
