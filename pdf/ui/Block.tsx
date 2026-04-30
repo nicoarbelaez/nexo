@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils';
 import React from 'react';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -41,11 +42,16 @@ function BlockTitle({
   icon: Icon,
   iconSize = 14,
   iconClassName = 'text-blue-600',
-  className = 'font-bold text-sm text-slate-800 mb-3 flex items-center gap-2',
+  className,
   children,
 }: BlockTitleProps) {
   return (
-    <h4 className={className}>
+    <h4
+      className={cn(
+        'mb-3 flex items-center gap-2 text-sm font-bold text-slate-800',
+        className,
+      )}
+    >
       {Icon && <Icon size={iconSize} className={iconClassName} />}
       {title ?? children}
     </h4>
@@ -59,7 +65,7 @@ function BlockContent({ children, className = '' }: BlockContentProps) {
 // ─── Componente principal ─────────────────────────────────────────────────────
 
 export function Block({ children, className = '' }: BlockProps) {
-  return <div className={className}>{children}</div>;
+  return <div className={cn('break-inside-avoid', className)}>{children}</div>;
 }
 
 Block.Title = BlockTitle;

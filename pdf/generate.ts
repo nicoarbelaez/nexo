@@ -38,12 +38,12 @@ export async function generatePDF(html: string): Promise<Buffer> {
 
     scale: 0.92,
 
-    margin: {
-      top: '0mm',
-      right: '0mm',
-      bottom: '0mm',
-      left: '0mm',
-    },
+    // margin: {
+    //   top: '0mm',
+    //   right: '0mm',
+    //   bottom: '0mm',
+    //   left: '0mm',
+    // },
 
     preferCSSPageSize: true,
 

@@ -1,39 +1,58 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guía para trabajar en este repositorio.
 
 @AGENTS.md
 
-## Commands
+## Comandos
 
 ```bash
-pnpm dev        # dev server
-pnpm build      # production build
-pnpm start      # production server
-pnpm lint       # eslint
+pnpm dev
+pnpm build // Nunca usar esto
+pnpm start
+pnpm lint
 ```
 
-## Architecture
+## Proyecto
 
-Invoice generation system: React component → HTML string → Puppeteer → PDF binary.
+App en Next.js para gestionar documentos de TI y negocios: cotizaciones, cuentas de cobro, contratos y facturas. Todo debe seguir el mismo diseño visual.
 
-**Flow:**
+También expone una API para que las apps de mis clientes consulten sus documentos y no tenga que enviarlos manualmente.
 
-1. `POST /api/pdf` receives `{ client, items[], total }` → `app/api/pdf/route.ts`
-2. `pdf/render.ts` — `renderToStaticMarkup` on `InvoiceTemplate`, wraps in full HTML doc
-3. `pdf/generate.ts` — Puppeteer launches headless Chromium, sets page content, exports A4 PDF
-4. `/preview` route — renders same HTML via `<iframe srcDoc>` for fast visual iteration without PDF generation
+## Arquitectura
 
-**Key files:**
+Flujo principal:
 
-- `pdf/templates/invoice.tsx` — sole invoice template (inline styles, no Tailwind — runs server-side outside browser)
-- `lib/env.ts` — `isProd` flag + `CHROMIUM_PATH` env var (required in prod; dev uses bundled Chromium)
-- `@/*` path alias maps to repo root
+`React Component → HTML → Puppeteer → PDF`
 
-**Env vars:**
+1. `POST /api/pdf` recibe `{ client, items[], total }` en `app/api/pdf/route.ts`
+2. `pdf/render.ts` convierte `InvoiceTemplate` a HTML con `renderToStaticMarkup`
+3. `pdf/generate.ts` usa Puppeteer para generar el PDF en A4
+4. `/preview` muestra el HTML en un `<iframe srcDoc>` para revisar rápido sin generar PDF
 
-- `CHROMIUM_PATH` — path to system Chromium binary (production only; e.g. `/usr/bin/chromium-browser`)
+## Archivos clave
 
-**Dev workflow:** Edit `pdf/templates/invoice.tsx`, view at `/preview` for instant feedback. Use `POST /api/pdf` only to verify final PDF output.
+- `pdf/templates/invoice.tsx`: template principal
+- `pdf/render.ts`: React → HTML
+- `pdf/generate.ts`: HTML → PDF
+- `lib/env.ts`: `isProd` y `CHROMIUM_PATH`
+- `@/*`: alias a la raíz del proyecto
 
-**Constraint:** Invoice template uses inline styles, not Tailwind — Tailwind CSS is unavailable inside `renderToStaticMarkup` output since no stylesheet is injected.
+## Variables de entorno
+
+```env
+CHROMIUM_PATH=/usr/bin/chromium-browser
+```
+
+Obligatoria en producción. En desarrollo se usa Chromium embebido.
+
+## Reglas
+
+- Nunca usar any como tipo
+- El template PDF debe seguir el diseño definido.
+- Usar componentes reutilizables.
+- No usar Tailwind dentro del template PDF si el HTML se renderiza con `renderToStaticMarkup`; usar estilos inline.
+- Pensar en PDF, no en web: layouts simples, estables y predecibles.
+- La lógica va fuera del template; el template solo renderiza.
+
+## Desarrollo
+
+Editar `pdf/templates/invoice.tsx` y revisar en `/preview`. Usar `POST /api/pdf` solo para validar el PDF final.
