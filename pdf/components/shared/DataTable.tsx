@@ -276,7 +276,7 @@ export function DataTable<T extends DataTableRow>({
                     <TableCell
                       key={column.key}
                       className={[
-                        'px-3 font-bold whitespace-nowrap text-blue-600 tabular-nums',
+                        'text-brand-600 px-3 font-bold whitespace-nowrap tabular-nums',
                         getAlignClass(column.align ?? 'right'),
                         column.className ?? '',
                       ].join(' ')}
@@ -299,7 +299,7 @@ export function DataTable<T extends DataTableRow>({
         )}
       </Table>
       {footerNote && (
-        <div className="mt-2 flex gap-1 text-[9px] text-slate-400 italic">
+        <div className="text-3xs mt-2 flex gap-1 text-slate-400 italic">
           <span>*</span>
           <div className="flex-1">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>

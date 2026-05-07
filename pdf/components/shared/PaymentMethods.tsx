@@ -43,7 +43,7 @@ export function PaymentMethods() {
                 <span className="text-xs text-slate-500">{alt}</span>
               )}
 
-              <span className="text-[10px] font-semibold text-slate-500">
+              <span className="text-2xs font-semibold text-slate-500">
                 {text}
               </span>
             </div>

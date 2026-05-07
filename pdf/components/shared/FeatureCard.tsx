@@ -19,14 +19,14 @@ export function FeatureCard({ title, icon, items }: FeatureCardProps) {
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="mb-3 flex items-center gap-2 border-b border-slate-100 pb-2 text-blue-600">
+      <div className="text-brand-600 mb-3 flex items-center gap-2 border-b border-slate-100 pb-2">
         {IconComponent && <IconComponent size={16} />}
         <h4 className="text-xs font-bold tracking-wider text-slate-900 uppercase">
           {title}
         </h4>
       </div>
 
-      <ul className="space-y-1.5 text-[10px] leading-tight text-slate-600">
+      <ul className="text-2xs space-y-1.5 leading-tight text-slate-600">
         {items.map((item, index) => (
           <li key={index} className="flex items-start gap-1.5">
             <Icons.Check

@@ -19,7 +19,7 @@ export function InfoCard({ title, children, className = '' }: Props) {
       className={`rounded-xl border border-slate-100 bg-slate-50 p-5 ${className}`}
     >
       {title && (
-        <h3 className="mb-3 text-[10px] font-bold tracking-widest text-slate-400 uppercase">
+        <h3 className="text-2xs mb-3 font-bold tracking-widest text-slate-400 uppercase">
           {title}
         </h3>
       )}

@@ -41,7 +41,7 @@ function BlockTitle({
   title,
   icon: Icon,
   iconSize = 14,
-  iconClassName = 'text-blue-600',
+  iconClassName = 'text-brand-600',
   className,
   children,
 }: BlockTitleProps) {

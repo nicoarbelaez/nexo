@@ -28,7 +28,7 @@ export function PaymentFooter({ items, issuer, advances, notes }: Props) {
               icon={Info}
               className="mb-2 flex items-center gap-2 text-sm font-bold text-slate-800"
             />
-            <Block.Content className="space-y-1 text-[11px] text-slate-500">
+            <Block.Content className="text-2xs space-y-1 text-slate-500">
               {notes.map((note, index) => (
                 <BulletItem key={index}>{note.text}</BulletItem>
               ))}

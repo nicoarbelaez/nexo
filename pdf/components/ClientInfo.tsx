@@ -24,11 +24,11 @@ export function ClientInfo({
         'self-start border-l-4 border-blue-600 py-2 pl-6',
       )}
     >
-      <h3 className="mb-3 text-[10px] font-bold tracking-widest text-slate-400 uppercase">
+      <h3 className="text-2xs mb-3 font-bold tracking-widest text-slate-400 uppercase">
         Dirigido a:
       </h3>
 
-      <p className="mb-0.5 leading-tight font-extrabold text-blue-600 uppercase">
+      <p className="text-brand-600 mb-0.5 leading-tight font-extrabold uppercase">
         {client.company}
       </p>
 
