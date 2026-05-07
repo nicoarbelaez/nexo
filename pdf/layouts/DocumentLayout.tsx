@@ -44,6 +44,7 @@ type Props = {
    */
   contact?: ContactItem[];
   children: ReactNode;
+  footer?: ReactNode;
 };
 
 const colombiaBadgeStyle = {
@@ -62,6 +63,7 @@ export function DocumentLayout({
   logoUrl,
   contact,
   children,
+  footer,
 }: Props) {
   const formattedNumber =
     typeof number === 'number'
@@ -89,7 +91,7 @@ export function DocumentLayout({
   ];
 
   return (
-    <div className="mx-auto max-w-4xl overflow-hidden bg-white">
+    <div className="mx-auto flex min-h-screen max-w-4xl flex-col overflow-hidden bg-white">
       <header className="relative flex items-start justify-between overflow-hidden bg-slate-900 p-8 text-white">
         <div className="z-10 flex items-start gap-5">
           <div className="relative shrink-0">
@@ -108,12 +110,12 @@ export function DocumentLayout({
             <h1 className="text-xl leading-none font-bold tracking-tight">
               {issuer.name}
             </h1>
-            <p className="mt-1 text-[11px] leading-none font-semibold tracking-widest text-blue-400 uppercase">
+            <p className="text-2xs mt-1 leading-none font-semibold tracking-widest text-blue-400 uppercase">
               {issuer.position}
             </p>
 
             {resolvedContact.length > 0 && (
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-slate-300">
+              <div className="text-2xs mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-300">
                 {resolvedContact.map((item, i) =>
                   item.href ? (
                     <a
@@ -153,7 +155,7 @@ export function DocumentLayout({
             </p>
           )}
           {validUntilDate && (
-            <p className="text-brand-400 mt-1 text-[10px] leading-none">
+            <p className="text-brand-400 text-2xs mt-1 leading-none">
               Valido hasta: {formatLongDate(validUntilDate)}
             </p>
           )}
@@ -162,7 +164,8 @@ export function DocumentLayout({
         <div className="bg-brand-600/10 pointer-events-none absolute top-0 right-0 -mt-32 -mr-32 h-64 w-64 rounded-full" />
       </header>
 
-      <div className="flex flex-col gap-6 p-8">{children}</div>
+      <div className="flex flex-1 flex-col gap-6 p-8">{children}</div>
+      {footer}
     </div>
   );
 }
