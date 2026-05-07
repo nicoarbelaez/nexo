@@ -174,3 +174,58 @@ export function Check({ size = 24, className }: IconProps) {
     </>,
   );
 }
+
+export function Shield({ size = 24, className }: IconProps) {
+  return base(
+    size,
+    className,
+    <>
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+    </>,
+  );
+}
+
+export function Wrench({ size = 24, className }: IconProps) {
+  return base(
+    size,
+    className,
+    <>
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+    </>,
+  );
+}
+
+export function RefreshCw({ size = 24, className }: IconProps) {
+  return base(
+    size,
+    className,
+    <>
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+      <path d="M21 3v5h-5" />
+      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+      <path d="M8 16H3v5" />
+    </>,
+  );
+}
+
+export function ChevronRight({ size = 24, className }: IconProps) {
+  return base(
+    size,
+    className,
+    <>
+      <path d="m9 18 6-6-6-6" />
+    </>,
+  );
+}
+
+export function AlertCircle({ size = 24, className }: IconProps) {
+  return base(
+    size,
+    className,
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="8" x2="12" y2="12" />
+      <line x1="12" y1="16" x2="12.01" y2="16" />
+    </>,
+  );
+}

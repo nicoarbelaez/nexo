@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils';
 import type { Advance, CollectionItem } from '@/pdf/schemas/collection';
 import { formatCOP } from '@/pdf/utils/format';
+import { BreakdownCard } from '@/pdf/components/shared/BreakdownCard';
 
 type Props = { items: CollectionItem[]; advances?: Advance[] };
 
@@ -53,50 +54,51 @@ export function FinancialSummary({ items, advances }: Props) {
   const summary = computeFinancialSummary(items, advances);
 
   return (
-    <div className="border-t-brand-600 rounded-xl border border-t-4 border-slate-200 bg-white p-4 text-slate-500 shadow-sm">
-      <h4 className="mb-2 border-b border-slate-200 pb-2 text-[10px] font-bold tracking-widest text-slate-400 uppercase">
+    <BreakdownCard className="p-4 shadow-sm">
+      <BreakdownCard.Header className="mb-2 border-slate-200">
         Resumen de pagos
-      </h4>
-
-      <div className="space-y-1 text-xs">
-        <div className="flex justify-between text-slate-500">
-          <span>Valor total del proyecto:</span>
-          <span>{formatCOP(summary.projectTotal)}</span>
-        </div>
-
-        {summary.advancesPaid.map((adv, i) => (
-          <div key={i} className="flex justify-between">
-            <span>{adv.label}:</span>
-            <span className="text-brand-600">− {formatCOP(adv.value)}</span>
+      </BreakdownCard.Header>
+      <BreakdownCard.Content>
+        <BreakdownCard.Items className="text-slate-500">
+          <div className="flex justify-between">
+            <span>Valor total del proyecto:</span>
+            <span>{formatCOP(summary.projectTotal)}</span>
           </div>
-        ))}
+          {summary.advancesPaid.map((adv, i) => (
+            <div key={i} className="flex justify-between">
+              <span>{adv.label}:</span>
+              <span>− {formatCOP(adv.value)}</span>
+            </div>
+          ))}
+        </BreakdownCard.Items>
 
         {summary.pendingAdvance > 0 && (
-          <div className="mt-2 border-t border-slate-200 pt-2">
+          <BreakdownCard.Totals>
             <div className="flex justify-between text-lg font-semibold text-slate-900">
               <span>Anticipo pendiente:</span>
               <span className="text-brand-600">
                 {formatCOP(summary.pendingAdvance)}
               </span>
             </div>
-          </div>
+          </BreakdownCard.Totals>
         )}
 
-        <div className="mt-2 flex items-end gap-2 border-t border-slate-200 pt-2">
-          <span
-            className={cn(
-              'text-sm font-semibold tracking-tight text-slate-400',
-              summary.isPositive ?? 'text-brand-600',
-            )}
-          >
-            {formatCOP(Math.abs(summary.balance))}
-          </span>
-
-          <span className="mb-1 text-[9px] font-semibold tracking-widest text-slate-400 uppercase">
-            {summary.isPositive ? 'Por pagar' : 'Saldo a favor'}
-          </span>
-        </div>
-      </div>
-    </div>
+        <BreakdownCard.Footer>
+          <div className="flex items-end gap-2">
+            <span
+              className={cn(
+                'text-sm font-semibold tracking-tight text-slate-400',
+                summary.isPositive && 'text-brand-600',
+              )}
+            >
+              {formatCOP(Math.abs(summary.balance))}
+            </span>
+            <span className="mb-1 text-[9px] font-semibold tracking-widest text-slate-400 uppercase">
+              {summary.isPositive ? 'Por pagar' : 'Saldo a favor'}
+            </span>
+          </div>
+        </BreakdownCard.Footer>
+      </BreakdownCard.Content>
+    </BreakdownCard>
   );
 }

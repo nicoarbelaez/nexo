@@ -2,12 +2,12 @@ import type { QuoteData } from '@/pdf/schemas/quote';
 
 export const mockQuote: QuoteData = {
   quote: {
-    number: 1,
-    date: '29-04-2026',
-    validUntil: '29-05-2026',
+    number: 16,
+    date: '07-05-2026',
+    validUntil: '21-05-2026',
     city: 'Cali, Colombia',
     concept:
-      'A continuación, la cotización del sistema que se ajusta a las necesidades de **Danys Tortas** y **Punto de Oro**, con un desarrollo orientado a automatización comercial, control de inventario e integración con inteligencia artificial.',
+      'A continuación, la cotización del sistema que se ajusta a las necesidades de **Danys Tortas** y **Punto de Oro**.',
   },
 
   client: {
@@ -19,7 +19,7 @@ export const mockQuote: QuoteData = {
 
   billingInfo: {
     title: 'Inversión inicial',
-    note: 'La IA y el servicio de mapas pueden variar según el uso real. Estas diferencias se evidenciarán una vez el chatbot esté en funcionamiento.',
+    note: 'La IA y el servicio de Google Maps pueden variar según el uso real. Estas diferencias se evidenciarán una vez el chatbot esté en funcionamiento.',
     items: [
       {
         concept: 'Desarrollo del sistema y puesta en funcionamiento',
@@ -30,7 +30,8 @@ export const mockQuote: QuoteData = {
         concept: 'Costos iniciales de operación',
         subItems: [
           {
-            concept: 'Uso de inteligencia artificial (chatbot)',
+            concept:
+              'Creditos/Tokens para uso de inteligencia artificial (chatbot)',
             cant: 1,
             unitPrice: 815_000,
             total: 815_000,
@@ -42,7 +43,7 @@ export const mockQuote: QuoteData = {
             total: 1_470_000,
           },
           {
-            concept: 'Servicio de mapas (cálculo de domicilios)',
+            concept: 'Servicio de Google Maps (cálculo de domicilios)',
             cant: 1,
             unitPrice: 100_000,
             total: 100_000,
@@ -70,6 +71,33 @@ export const mockQuote: QuoteData = {
       },
     ],
   },
+
+  serviceWarranty: {
+    title: 'Servicio y Garantía',
+    items: [
+      {
+        icon: 'shield',
+        text: 'Incluye **1 mes de garantía** posterior a la entrega final.',
+      },
+      {
+        icon: 'tool',
+        text: 'Durante ese mes se atienden correcciones sobre lo ya entregado.',
+      },
+      {
+        icon: 'refresh-cw',
+        text: 'Finalizada la garantía, se activa el mantenimiento mensual opcional de **$400.000**.',
+      },
+      {
+        icon: 'alert-circle',
+        text: 'Cambios de alcance o nuevas funcionalidades se cotizan por separado.',
+      },
+    ],
+  },
+
+  recurringCosts: [
+    { concept: 'Mantenimiento posterior (Mensual)', value: 400_000 },
+    { concept: 'IA + Maps (Mensual estimado)', value: 750_000 },
+  ],
 
   features: [
     {

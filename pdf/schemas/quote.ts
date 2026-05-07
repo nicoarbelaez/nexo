@@ -17,6 +17,29 @@ export const QuoteItemSchema = z.object({
 export const FeatureIconSchema = z.enum(['bot', 'package', 'store']);
 export type FeatureIcon = z.infer<typeof FeatureIconSchema>;
 
+export const IconListIconSchema = z.enum([
+  'shield',
+  'tool',
+  'refresh-cw',
+  'alert-circle',
+]);
+export type IconListIcon = z.infer<typeof IconListIconSchema>;
+
+export const IconListItemSchema = z.object({
+  icon: IconListIconSchema,
+  text: z.string().min(1),
+});
+
+export const IconListSchema = z.object({
+  title: z.string().min(1),
+  items: z.array(IconListItemSchema),
+});
+
+export const RecurringItemSchema = z.object({
+  concept: z.string().min(1),
+  value: z.number().nonnegative(),
+});
+
 export const FeatureSchema = z.object({
   title: z.string(),
   icon: FeatureIconSchema,
@@ -76,6 +99,10 @@ export const QuoteSchema = z.object({
   features: z.array(FeatureSchema).optional(),
   billingInfo: BillingInfoSchema.optional(),
   paymentProjection: PaymentProjectionSchema.optional(),
+  serviceWarranty: IconListSchema.optional(),
+  discount: z.number().nonnegative().optional(),
+  recurringCosts: z.array(RecurringItemSchema).optional(),
+  showRecurringTotal: z.boolean().optional(),
 });
 
 export type QuoteData = z.infer<typeof QuoteSchema>;
@@ -86,3 +113,6 @@ export type BillingSubItem = z.infer<typeof BillingSubItemSchema>;
 export type PaymentProjection = z.infer<typeof PaymentProjectionSchema>;
 export type PaymentColumn = z.infer<typeof PaymentColumnSchema>;
 export type PaymentRow = z.infer<typeof PaymentRowSchema>;
+export type IconList = z.infer<typeof IconListSchema>;
+export type IconListItem = z.infer<typeof IconListItemSchema>;
+export type RecurringItem = z.infer<typeof RecurringItemSchema>;
