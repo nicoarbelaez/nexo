@@ -10,7 +10,11 @@ interface SectionProps {
  * Section - Componente de alto nivel para separar grandes ideas o bloques de contenido en la página.
  */
 export function Section({ children, className }: SectionProps) {
-  return <section className={cn('', className)}>{children}</section>;
+  return (
+    <section className={cn('break-inside-avoid', className)}>
+      {children}
+    </section>
+  );
 }
 
 function SectionTitle({

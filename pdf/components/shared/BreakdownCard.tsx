@@ -7,7 +7,7 @@ function BreakdownCardRoot({ children, className }: Props) {
   return (
     <div
       className={cn(
-        'border-t-brand-600 rounded-xl border-t-4 border-x-slate-200 border-b-slate-200 bg-white p-5 shadow-md',
+        'border-t-brand-600 break-inside-avoid rounded-xl border-t-4 border-x-slate-200 border-b-slate-200 bg-white p-5 shadow-md',
         className,
       )}
     >

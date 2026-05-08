@@ -91,7 +91,7 @@ export function QuoteTemplate({
 
         <InfoCard className="col-span-7 text-xs">
           <p className="leading-relaxed text-slate-700">
-            Hola, <strong className="text-brand-600">{client.name}</strong>
+            Hola, <strong className="text-brand-600">{client.company}</strong>
           </p>
 
           <br />
