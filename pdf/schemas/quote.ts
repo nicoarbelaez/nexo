@@ -5,6 +5,7 @@ import {
   DocumentMetaSchema,
   IssuerSchema,
 } from '@/pdf/schemas/shared';
+import { IconSchema } from '@/pdf/schemas/icons';
 
 export const QuoteItemSchema = z.object({
   name: z.string().min(1),
@@ -14,19 +15,8 @@ export const QuoteItemSchema = z.object({
   total: z.number().positive(),
 });
 
-export const FeatureIconSchema = z.enum(['bot', 'package', 'store']);
-export type FeatureIcon = z.infer<typeof FeatureIconSchema>;
-
-export const IconListIconSchema = z.enum([
-  'shield',
-  'tool',
-  'refresh-cw',
-  'alert-circle',
-]);
-export type IconListIcon = z.infer<typeof IconListIconSchema>;
-
 export const IconListItemSchema = z.object({
-  icon: IconListIconSchema,
+  icon: IconSchema,
   text: z.string().min(1),
 });
 
@@ -42,7 +32,7 @@ export const RecurringItemSchema = z.object({
 
 export const FeatureSchema = z.object({
   title: z.string(),
-  icon: FeatureIconSchema,
+  icon: IconSchema,
   items: z.array(z.string()),
 });
 
@@ -116,3 +106,4 @@ export type PaymentRow = z.infer<typeof PaymentRowSchema>;
 export type IconList = z.infer<typeof IconListSchema>;
 export type IconListItem = z.infer<typeof IconListItemSchema>;
 export type RecurringItem = z.infer<typeof RecurringItemSchema>;
+export type { Icon } from '@/pdf/schemas/icons';

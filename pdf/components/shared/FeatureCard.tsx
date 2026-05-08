@@ -1,26 +1,19 @@
-import * as Icons from '@/pdf/components/icons';
-import type { FeatureIcon } from '@/pdf/schemas/quote';
-
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { resolveIcon } from '@/pdf/utils/resolveIcon';
+import { Check } from '@/pdf/components/icons';
 
 interface FeatureCardProps {
   title: string;
-  icon: FeatureIcon;
+  icon: string;
   items: string[];
 }
 
 export function FeatureCard({ title, icon, items }: FeatureCardProps) {
-  const IconComponent = {
-    bot: Icons.Bot,
-    package: Icons.Package,
-    store: Icons.Store,
-  }[icon];
-
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="text-brand-600 mb-3 flex items-center gap-2 border-b border-slate-100 pb-2">
-        {IconComponent && <IconComponent size={16} />}
+        {resolveIcon(icon, { size: 16 })}
         <h4 className="text-xs font-bold tracking-wider text-slate-900 uppercase">
           {title}
         </h4>
@@ -29,10 +22,7 @@ export function FeatureCard({ title, icon, items }: FeatureCardProps) {
       <ul className="text-2xs space-y-1.5 leading-tight text-slate-600">
         {items.map((item, index) => (
           <li key={index} className="flex items-start gap-1.5">
-            <Icons.Check
-              size={12}
-              className="mt-0.5 shrink-0 text-emerald-500"
-            />
+            <Check size={12} className="mt-0.5 shrink-0 text-emerald-500" />
 
             <span className="flex-1">
               <ReactMarkdown

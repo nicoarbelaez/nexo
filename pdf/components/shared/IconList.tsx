@@ -1,21 +1,10 @@
-import type { ComponentType } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import * as Icons from '@/pdf/components/icons';
-import type { IconListIcon } from '@/pdf/schemas/quote';
-
-type IconProps = { size?: number; className?: string };
-
-const ICON_MAP: Record<IconListIcon, ComponentType<IconProps>> = {
-  shield: Icons.Shield,
-  tool: Icons.Wrench,
-  'refresh-cw': Icons.RefreshCw,
-  'alert-circle': Icons.AlertCircle,
-};
+import { resolveIcon } from '@/pdf/utils/resolveIcon';
 
 type Props = {
   title: string;
-  items: Array<{ icon: IconListIcon; text: string }>;
+  items: Array<{ icon: string; text: string }>;
 };
 
 export function IconList({ title, items }: Props) {
@@ -25,29 +14,28 @@ export function IconList({ title, items }: Props) {
         {title}
       </h3>
       <ul className="space-y-2 text-xs text-slate-600">
-        {items.map((item, i) => {
-          const Icon = ICON_MAP[item.icon];
-          return (
-            <li key={i} className="flex items-start gap-2">
-              <Icon size={14} className="text-brand-600 mt-0.5 shrink-0" />
-              <span className="flex-1">
-                <ReactMarkdown
-                  remarkPlugins={[remarkGfm]}
-                  components={{
-                    p: ({ children }) => <>{children}</>,
-                    strong: ({ children }) => (
-                      <strong className="font-semibold text-slate-800">
-                        {children}
-                      </strong>
-                    ),
-                  }}
-                >
-                  {item.text}
-                </ReactMarkdown>
-              </span>
-            </li>
-          );
-        })}
+        {items.map((item, i) => (
+          <li key={i} className="flex items-start gap-2">
+            <span className="text-brand-600 mt-0.5 shrink-0">
+              {resolveIcon(item.icon, { size: 14 })}
+            </span>
+            <span className="flex-1">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={{
+                  p: ({ children }) => <>{children}</>,
+                  strong: ({ children }) => (
+                    <strong className="font-semibold text-slate-800">
+                      {children}
+                    </strong>
+                  ),
+                }}
+              >
+                {item.text}
+              </ReactMarkdown>
+            </span>
+          </li>
+        ))}
       </ul>
     </div>
   );
