@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+*.log
 
 # debug
 npm-debug.log*
@@ -32,6 +33,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -40,5 +42,32 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# generated pdf assets
-/pdf/tailwind.css
+# Prisma generated client (created by `pnpm db:generate` / postinstall)
+/src/generated/
+
+# generated pdf CSS (pnpm build:pdf-css / prebuild)
+/src/modules/pdf/styles/tailwind.css
+
+# atl / local agent caches (skill registry is local; regenerate via sdd-init / skill-registry)
+.atl/
+
+# Engram local exports / caches
+.engram/*.md
+.engram/**/*.cache.json
+
+# Local file storage (STORAGE_PROVIDER=local)
+.storage/
+
+# OS / editor
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# local tooling
+.playwright-cli/
+
+# root-only config dumps (keep nested e.g. .github/workflows/*.yml)
+/*.yml
+/*.yaml

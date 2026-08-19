@@ -5,3 +5,6 @@ yarn.lock
 .next
 dist
 node_modules
+src/generated
+src/modules/pdf/styles/tailwind.css
+

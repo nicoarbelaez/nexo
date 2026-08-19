@@ -1,0 +1,43 @@
+# Dependencies & VCS
+node_modules
+.git
+.github
+.atl
+.husky
+.vscode
+.idea
+
+# Next / build artifacts
+.next
+out
+dist
+coverage
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Docs / misc local
+README.md
+AGENTS.md
+docs
+index.html
+**/*.md
+
+# Tests (not needed in image)
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+vitest.config.mts
+
+# Docker / compose (avoid recursive context noise)
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# OS
+Thumbs.db
+.DS_Store

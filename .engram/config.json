@@ -1,0 +1,5 @@
+{
+  "project_name": "nexo",
+  "artifact_store": "engram",
+  "strict_tdd": true
+}
