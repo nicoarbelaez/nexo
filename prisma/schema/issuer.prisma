@@ -1,0 +1,76 @@
+model Issuer {
+  id                  String    @id @default(cuid())
+  legalName           String
+  tradeName           String?
+  taxIdType           TaxIdType @default(nit)
+  taxIdNumber         String
+  taxIdDv             String?
+  email               String?
+  phone               String?
+  website             String?
+  logoUrl             String?
+  signatureImageUrl   String?
+  signatureNote       String?
+  addressLine         String?
+  city                String?
+  region              String?
+  postalCode          String?
+  country             String    @default("CO")
+  defaultCurrencyCode String    @db.Char(3)
+  defaultCurrency     Currency  @relation(fields: [defaultCurrencyCode], references: [code], onDelete: Restrict)
+  isDefault           Boolean   @default(false)
+  createdAt           DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt           DateTime  @updatedAt @db.Timestamptz(6)
+
+  clients            Client[]
+  suppliers          Supplier[]
+  documents          Document[]
+  payments           Payment[]
+  numberingSequences NumberingSequence[]
+  clientSequences    ClientNumberingSequence[]
+
+  @@unique([taxIdType, taxIdNumber])
+  @@index([defaultCurrencyCode])
+  @@map("issuer")
+}
+
+model NumberingSequence {
+  id       String @id @default(cuid())
+  issuerId String
+  issuer   Issuer @relation(fields: [issuerId], references: [id], onDelete: Restrict)
+
+  documentType DocumentType
+  prefix       String       @default("")
+  lastNumber   Int          @default(0)
+
+  // DIAN resolution — 100% nullable, unused until e-invoicing exists
+  resolutionNumber     String?
+  rangeFrom            Int?
+  rangeTo              Int?
+  resolutionValidFrom  DateTime? @db.Date
+  resolutionValidUntil DateTime? @db.Date
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@unique([issuerId, documentType])
+  @@map("numbering_sequence")
+}
+
+model ClientNumberingSequence {
+  id       String @id @default(cuid())
+  issuerId String
+  issuer   Issuer @relation(fields: [issuerId], references: [id], onDelete: Restrict)
+  clientId String
+  client   Client @relation(fields: [clientId], references: [id], onDelete: Restrict)
+
+  documentType DocumentType
+  lastNumber   Int          @default(0)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  @@unique([issuerId, clientId, documentType])
+  @@index([clientId])
+  @@map("client_numbering_sequence")
+}

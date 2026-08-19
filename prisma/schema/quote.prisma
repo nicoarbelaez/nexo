@@ -1,0 +1,14 @@
+model Quote {
+  documentId String       @id
+  type       DocumentType // pinned to 'quote' by CHECK (WU-2)
+  document   Document     @relation(fields: [documentId, type], references: [id, type], onDelete: Cascade)
+
+  templateKey   String    @default("default") // constant from src/modules/pdf/constants/templates.ts, NOT an FK
+  validityDays  Int?
+  acceptedAt    DateTime? @db.Timestamptz(6)
+  rejectedAt    DateTime? @db.Timestamptz(6)
+  rejectionNote String?
+
+  @@unique([documentId, type])
+  @@map("quote")
+}

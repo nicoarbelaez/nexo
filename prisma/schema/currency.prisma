@@ -1,0 +1,34 @@
+// Currency + exchange rate — controlled vocabulary, zero-rows-safe.
+// Seeded inside the init migration as plain INSERT statements
+// (COP minorUnit 0, USD minorUnit 2), not via a seed script.
+
+model Currency {
+  code      String @id @db.Char(3) // ISO 4217, uppercase
+  name      String
+  symbol    String
+  minorUnit Int    @default(2)
+
+  clients    Client[]
+  issuers    Issuer[]
+  documents  Document[]
+  payments   Payment[]
+  baseRates  ExchangeRate[] @relation("ExchangeRateBase")
+  quoteRates ExchangeRate[] @relation("ExchangeRateQuote")
+
+  @@map("currency")
+}
+
+model ExchangeRate {
+  id                String   @id @default(cuid())
+  baseCurrencyCode  String   @db.Char(3)
+  baseCurrency      Currency @relation("ExchangeRateBase", fields: [baseCurrencyCode], references: [code], onDelete: Restrict)
+  quoteCurrencyCode String   @db.Char(3)
+  quoteCurrency     Currency @relation("ExchangeRateQuote", fields: [quoteCurrencyCode], references: [code], onDelete: Restrict)
+  rateDate          DateTime @db.Date
+  rate              Decimal  @db.Decimal(18, 8)
+  createdAt         DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([baseCurrencyCode, quoteCurrencyCode, rateDate])
+  @@index([quoteCurrencyCode, rateDate])
+  @@map("exchange_rate")
+}

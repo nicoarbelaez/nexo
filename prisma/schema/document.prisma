@@ -1,0 +1,187 @@
+enum DocumentType {
+  quote
+  collection
+  invoice
+}
+
+enum DocumentStatus {
+  draft
+  issued
+  sent
+  accepted
+  rejected
+  expired
+  voided
+}
+
+enum DocumentSectionKind {
+  icon_list
+  feature_group
+  rich_text
+  notes
+}
+
+enum PaymentBasis {
+  percent
+  amount
+}
+
+model Document {
+  id       String @id @default(cuid())
+  issuerId String
+  issuer   Issuer @relation(fields: [issuerId], references: [id], onDelete: Restrict)
+
+  ownerUserId String
+  owner       User   @relation("DocumentOwner", fields: [ownerUserId], references: [id], onDelete: Restrict)
+  clientId    String
+  client      Client @relation(fields: [clientId], references: [id], onDelete: Restrict)
+
+  type   DocumentType
+  status DocumentStatus @default(draft)
+
+  // Numbering — all NULL until issuance
+  prefix               String?
+  number               Int?
+  clientSequenceNumber Int?
+
+  version          Int        @default(1)
+  parentDocumentId String?
+  parentDocument   Document?  @relation("DocumentVersions", fields: [parentDocumentId], references: [id], onDelete: SetNull)
+  childDocuments   Document[] @relation("DocumentVersions")
+
+  title      String
+  concept    String?
+  city       String?
+  issueDate  DateTime? @db.Date
+  validUntil DateTime? @db.Date
+
+  currencyCode String   @db.Char(3)
+  currency     Currency @relation(fields: [currencyCode], references: [code], onDelete: Restrict)
+
+  clientSnapshot Json? @db.JsonB
+
+  subtotal         Decimal @default(0) @db.Decimal(18, 4)
+  discountTotal    Decimal @default(0) @db.Decimal(18, 4)
+  taxTotal         Decimal @default(0) @db.Decimal(18, 4)
+  withholdingTotal Decimal @default(0) @db.Decimal(18, 4)
+  total            Decimal @default(0) @db.Decimal(18, 4)
+
+  issuedAt  DateTime? @db.Timestamptz(6)
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+
+  items             DocumentItem[]
+  sections          DocumentSection[]
+  paymentColumns    DocumentPaymentColumn[]
+  paymentRows       DocumentPaymentRow[]
+  allocations       PaymentAllocation[]
+  quote             Quote?
+  invoice           Invoice?
+  collectionAccount CollectionAccount?
+
+  @@unique([issuerId, type, number])
+  @@unique([id, type], map: "document_id_type_key")
+  @@index([issuerId, type, status])
+  @@index([issuerId, createdAt])
+  @@index([clientId])
+  @@index([ownerUserId])
+  @@index([currencyCode])
+  @@index([deletedAt])
+  @@map("document")
+}
+
+model DocumentItem {
+  id         String   @id @default(cuid())
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  position        Int
+  name            String
+  description     String?
+  quantity        Decimal  @db.Decimal(18, 4)
+  unit            String?
+  unitPrice       Decimal  @db.Decimal(18, 4)
+  discountRate    Decimal? @db.Decimal(7, 4)
+  taxRate         Decimal  @default(19) @db.Decimal(7, 4)
+  withholdingRate Decimal? @db.Decimal(7, 4)
+  taxAmount       Decimal  @default(0) @db.Decimal(18, 4)
+  lineSubtotal    Decimal  @default(0) @db.Decimal(18, 4)
+  lineTotal       Decimal  @default(0) @db.Decimal(18, 4)
+  icon            String?
+
+  parentItemId String?
+  parentItem   DocumentItem?  @relation("DocumentItemTree", fields: [parentItemId], references: [id], onDelete: SetNull)
+  childItems   DocumentItem[] @relation("DocumentItemTree")
+
+  @@index([documentId, position])
+  @@index([parentItemId])
+  @@map("document_item")
+}
+
+model DocumentSection {
+  id         String                @id @default(cuid())
+  documentId String
+  document   Document              @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  position   Int
+  kind       DocumentSectionKind
+  title      String
+  items      DocumentSectionItem[]
+
+  @@index([documentId, position])
+  @@map("document_section")
+}
+
+model DocumentSectionItem {
+  id        String          @id @default(cuid())
+  sectionId String
+  section   DocumentSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  position  Int
+  icon      String?
+  text      String
+
+  @@index([sectionId, position])
+  @@map("document_section_item")
+}
+
+model DocumentPaymentColumn {
+  id         String                @id @default(cuid())
+  documentId String
+  document   Document              @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  position   Int
+  key        String // stable PRESENTATION key the UI addresses columns by
+  header     String
+  basis      PaymentBasis
+  cells      DocumentPaymentCell[]
+
+  @@unique([documentId, key])
+  @@index([documentId, position])
+  @@map("document_payment_column")
+}
+
+model DocumentPaymentRow {
+  id         String                @id @default(cuid())
+  documentId String
+  document   Document              @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  position   Int
+  concept    String
+  total      Decimal               @default(0) @db.Decimal(18, 4)
+  cells      DocumentPaymentCell[]
+
+  @@index([documentId, position])
+  @@map("document_payment_row")
+}
+
+model DocumentPaymentCell {
+  id       String                @id @default(cuid())
+  rowId    String
+  row      DocumentPaymentRow    @relation(fields: [rowId], references: [id], onDelete: Cascade)
+  columnId String
+  column   DocumentPaymentColumn @relation(fields: [columnId], references: [id], onDelete: Cascade)
+  percent  Decimal?              @db.Decimal(7, 4)
+  amount   Decimal               @default(0) @db.Decimal(18, 4)
+
+  @@unique([rowId, columnId])
+  @@index([columnId])
+  @@map("document_payment_cell")
+}

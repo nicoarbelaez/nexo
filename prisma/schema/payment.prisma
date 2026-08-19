@@ -1,0 +1,64 @@
+enum PaymentDirection {
+  inbound
+  outbound
+}
+
+enum PaymentMethod {
+  cash
+  bank_transfer
+  card
+  check
+  other
+}
+
+model Payment {
+  id       String @id @default(cuid())
+  issuerId String
+  issuer   Issuer @relation(fields: [issuerId], references: [id], onDelete: Restrict)
+
+  ownerUserId String
+  owner       User             @relation("PaymentOwner", fields: [ownerUserId], references: [id], onDelete: Restrict)
+  direction   PaymentDirection
+  clientId    String?
+  client      Client?          @relation(fields: [clientId], references: [id], onDelete: Restrict)
+  supplierId  String?
+  supplier    Supplier?        @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+
+  paidAt DateTime @db.Date
+  amount Decimal  @db.Decimal(18, 4)
+
+  currencyCode String   @db.Char(3)
+  currency     Currency @relation(fields: [currencyCode], references: [code], onDelete: Restrict)
+
+  method    PaymentMethod
+  reference String?
+  notes     String?
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+
+  allocations PaymentAllocation[]
+
+  @@index([issuerId, paidAt])
+  @@index([clientId, paidAt])
+  @@index([supplierId, paidAt])
+  @@index([currencyCode])
+  @@index([ownerUserId])
+  @@index([deletedAt])
+  @@map("payment")
+}
+
+model PaymentAllocation {
+  id         String   @id @default(cuid())
+  paymentId  String
+  payment    Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Restrict)
+  amount     Decimal  @db.Decimal(18, 4)
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([paymentId, documentId])
+  @@index([documentId])
+  @@map("payment_allocation")
+}

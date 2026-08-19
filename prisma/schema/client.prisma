@@ -1,0 +1,63 @@
+enum ClientKind {
+  individual
+  company
+}
+
+enum TaxIdType {
+  nit
+  cc
+  ce
+  other
+}
+
+enum ClientStatus {
+  prospect
+  active
+  archived
+}
+
+model Client {
+  id          String @id @default(cuid())
+  issuerId    String
+  issuer      Issuer @relation(fields: [issuerId], references: [id], onDelete: Restrict)
+  ownerUserId String
+  owner       User   @relation("ClientOwner", fields: [ownerUserId], references: [id], onDelete: Restrict)
+
+  kind               ClientKind
+  displayName        String
+  legalName          String?
+  tradeName          String?
+  primaryContactName String?
+  taxIdType          TaxIdType
+  taxIdNumber        String
+  taxIdDv            String?
+  email              String?
+  phone              String?
+  website            String?
+  logoUrl            String?
+  addressLine        String?
+  city               String?
+  region             String?
+  postalCode         String?
+  country            String       @default("CO")
+  status             ClientStatus @default(active)
+  notes              String?
+
+  defaultCurrencyCode String   @db.Char(3)
+  defaultCurrency     Currency @relation(fields: [defaultCurrencyCode], references: [code], onDelete: Restrict)
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+
+  documents          Document[]
+  payments           Payment[]
+  numberingSequences ClientNumberingSequence[]
+
+  @@index([issuerId, createdAt])
+  @@index([issuerId, status])
+  @@index([ownerUserId])
+  @@index([defaultCurrencyCode])
+  @@index([deletedAt])
+  @@map("client")
+}

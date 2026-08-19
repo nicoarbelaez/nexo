@@ -1,0 +1,40 @@
+// Separate table, not a flag on `client` (round 3, decision 2).
+
+model Supplier {
+  id          String @id @default(cuid())
+  issuerId    String
+  issuer      Issuer @relation(fields: [issuerId], references: [id], onDelete: Restrict)
+  ownerUserId String
+  owner       User   @relation("SupplierOwner", fields: [ownerUserId], references: [id], onDelete: Restrict)
+
+  kind        ClientKind
+  displayName String
+  legalName   String?
+  taxIdType   TaxIdType
+  taxIdNumber String
+  taxIdDv     String?
+  email       String?
+  phone       String?
+  addressLine String?
+  city        String?
+  region      String?
+  postalCode  String?
+  country     String     @default("CO")
+
+  bankName          String?
+  bankAccountType   String?
+  bankAccountNumber String?
+  notes             String?
+
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(6)
+  deletedAt DateTime? @db.Timestamptz(6)
+
+  payments Payment[]
+
+  @@unique([issuerId, taxIdType, taxIdNumber])
+  @@index([issuerId, createdAt])
+  @@index([ownerUserId])
+  @@index([deletedAt])
+  @@map("supplier")
+}

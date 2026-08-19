@@ -1,0 +1,23 @@
+model Invoice {
+  documentId String       @id
+  type       DocumentType // pinned to 'invoice' by CHECK (WU-2)
+  document   Document     @relation(fields: [documentId, type], references: [id, type], onDelete: Cascade)
+
+  dueDate          DateTime? @db.Date
+  paymentTermsDays Int?
+  paymentTermsNote String?
+
+  // Fiscal — DIAN submission is out of scope; the schema only makes room for it.
+  cufe                     String?
+  dianAuthorizationNumber  String?
+  resolutionNumberSnapshot String?
+  resolutionRangeFrom      Int?
+  resolutionRangeTo        Int?
+
+  voidedAt   DateTime? @db.Timestamptz(6)
+  voidReason String?
+
+  @@unique([cufe])
+  @@unique([documentId, type])
+  @@map("invoice")
+}

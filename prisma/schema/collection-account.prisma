@@ -1,0 +1,13 @@
+model CollectionAccount {
+  documentId String       @id
+  type       DocumentType // pinned to 'collection' by CHECK (WU-2)
+  document   Document     @relation(fields: [documentId, type], references: [id, type], onDelete: Cascade)
+
+  periodFrom     DateTime? @db.Date
+  periodTo       DateTime? @db.Date
+  serviceSummary String?
+  dueDate        DateTime? @db.Date
+
+  @@unique([documentId, type])
+  @@map("collection_account")
+}
