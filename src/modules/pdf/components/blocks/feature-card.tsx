@@ -1,0 +1,47 @@
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { resolveIcon } from '@/modules/pdf/utils/resolve-icon';
+import { Check } from '@/modules/pdf/components/primitives/icons';
+
+interface FeatureCardProps {
+  title: string;
+  icon: string;
+  items: string[];
+}
+
+export function FeatureCard({ title, icon, items }: FeatureCardProps) {
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="text-brand-600 mb-3 flex items-center gap-2 border-b border-slate-100 pb-2">
+        {resolveIcon(icon, { size: 16 })}
+        <h4 className="text-xs font-bold tracking-wider text-slate-900 uppercase">
+          {title}
+        </h4>
+      </div>
+
+      <ul className="text-2xs space-y-1.5 leading-tight text-slate-600">
+        {items.map((item, index) => (
+          <li key={index} className="flex items-start gap-1.5">
+            <Check size={12} className="mt-0.5 shrink-0 text-emerald-500" />
+
+            <span className="flex-1">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={{
+                  p: ({ children }) => <>{children}</>,
+                  strong: ({ children }) => (
+                    <strong className="font-semibold text-slate-800">
+                      {children}
+                    </strong>
+                  ),
+                }}
+              >
+                {item}
+              </ReactMarkdown>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
